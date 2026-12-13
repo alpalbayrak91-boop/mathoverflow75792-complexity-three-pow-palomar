@@ -1,0 +1,129 @@
+version: "v0.4"
+
+project:
+  name: "MathOverflow 75792: Selfridge's Theorem on Integer Complexity of Powers of 3"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of `Mathoverflow75792.complexity_three_pow`
+    from `FormalConjectures/Mathoverflow/75792.lean` in `google-deepmind/formal-conjectures`:
+    the Mahler-Popken integer complexity of 3^n equals 3n for every positive natural number n
+    (John Selfridge, 1953).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A67", "11B75"]
+
+sources:
+  - title: "Numbers with integer complexity close to the lower bound"
+    authors:
+      - "Harry Altman"
+      - "Joshua Zelinsky"
+    id: "https://arxiv.org/abs/1207.4841"
+    type: "paper"
+    location: "Integers 12 (2012), #A64 (citing John Selfridge's 1953 theorem)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Reference cited in FormalConjectures/Mathoverflow/75792.lean for Selfridge's
+      theorem that ‖3^n‖ = 3n for all n > 0.
+  - title: "MathOverflow 75792: Complexity of powers of 2 and 3"
+    authors:
+      - "Harry Altman"
+    id: "https://mathoverflow.net/a/75792"
+    type: "other"
+    relationship: "background"
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "n/a"
+    note: >-
+      MathOverflow discussion of Mahler-Popken integer complexity (OEIS A005245).
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7db2ea3b91bfbd0ab620215163e6c488bbb916d5/FormalConjectures/Mathoverflow/75792.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of `Reachable`, `Reachable.decAux`,
+      `Reachable.decide`, `complexity`, and the target statement
+      `Mathoverflow75792.complexity_three_pow` (which has a `sorry` body upstream).
+
+status:
+  scope: >-
+    Proved: `Mathoverflow75792.complexity_three_pow : ∀ n : ℕ, 0 < n → complexity (3 ^ n) = 3 * n`.
+    Not formalized here: the open conjecture `complexity_two_pow` (‖2^n‖ = 2n), which
+    appears in the same upstream file.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Mathoverflow75792.complexity_three_pow"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib using the Lean module
+        system on Lean v4.37.0-rc1 with narrow Mathlib imports, and verified
+        Solution against Challenge with `lake comparator` across Lean's default
+        kernel, NanoDa and con-ron. No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures with exact
+        upstream statement fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by an AI agent and mechanically checked by Lean, NanoDa and con-ron.
+    The human maintainer directed the work and is responsible for this
+    repository, but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    `Defs.lean` reproduces `Reachable`, `Reachable.decAux`, `Reachable.decide`,
+    and `complexity` from `FormalConjectures/Mathoverflow/75792.lean` at commit
+    `7db2ea3b91bfbd0ab620215163e6c488bbb916d5`, and both `Challenge.lean` and
+    `Solution.lean` `public import Defs` so the Comparator checks identical
+    definition constants while matching `Mathoverflow75792.complexity_three_pow`
+    verbatim. Narrow Mathlib imports (`Mathlib.Data.Nat.Find`,
+    `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith`) replace
+    `FormalConjecturesUtil`, and the internal termination proof in
+    `Reachable.decAux` uses explicit `Nat` term proofs instead of `lia`.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements compared with the upstream file by exact match. `lake comparator`
+    from Lean v4.37.0-rc1 accepted Solution against Challenge with Lean's
+    default kernel, NanoDa and con-ron, permitting only propext, Classical.choice
+    and Quot.sound. No human line-by-line proof review has been performed.
+
+alignment:
+  namespaces:
+    - "Mathoverflow75792"
+  statements:
+    - source: "Selfridge (1953), as stated in FormalConjectures/Mathoverflow/75792.lean"
+      lean: "Mathoverflow75792.complexity_three_pow"
+      module: "Solution"
+      status: "proved"
+      note: "Definitions (`Reachable`, `complexity`) and statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; John Selfridge; Harry Altman and Joshua Zelinsky; google-deepmind/formal-conjectures
+  for the target statement and definitions.
